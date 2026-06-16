@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="com.lld.tictactoe" options="-parameters" />
+      <module name="com.lld.tictactoe.aot" options="-parameters" />
+      <module name="com.lld.tictactoe.aotTest" options="-parameters" />
+      <module name="com.lld.tictactoe.main" options="-parameters" />
+      <module name="com.lld.tictactoe.test" options="-parameters" />
+    </option>
+  </component>
+</project>
