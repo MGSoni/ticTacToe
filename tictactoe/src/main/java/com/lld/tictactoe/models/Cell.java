@@ -5,6 +5,10 @@ public class Cell {
     private int column;
     private Symbol symbol;
 
+    public Cell(int row, int column){
+        this.row = row;
+        this.column = column;
+    }
     public int getRow() {
         return row;
     }
@@ -15,5 +19,17 @@ public class Cell {
 
     public Symbol getSymbol() {
         return symbol;
+    }
+
+    public void setSymbol(Symbol symbol){
+        this.symbol = symbol;
+    }
+
+    public void clearCell(){
+
+    }
+
+    public boolean isEmpty(){
+        return false;
     }
 }

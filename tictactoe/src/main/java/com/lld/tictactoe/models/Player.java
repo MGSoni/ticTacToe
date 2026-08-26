@@ -1,26 +1,22 @@
 package com.lld.tictactoe.models;
 
 public abstract class Player {
-    private String Name;
+    private String name;
     private Symbol symbol;
-    private PlayerType type;
+
 
     public String getName() {
-        return Name;
+        return name;
     }
 
     public Symbol getSymbol() {
         return symbol;
     }
 
-    public PlayerType getType() {
-        return type;
-    }
-
-    public Player(Symbol symbol, PlayerType type) {
+    public Player(Symbol symbol, String name){
         this.symbol = symbol;
-        this.type = type;
+        this.name = name;
     }
 
-    public abstract Move makeMove(Board board);
+    public abstract void makeMove(Board board);
 }

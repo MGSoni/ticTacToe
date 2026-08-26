@@ -13,11 +13,8 @@ public class Move {
         return cell;
     }
 
-    public void setPlayer(Player player) {
+    public Move(Player player, Cell cell){
         this.player = player;
-    }
-
-    public void setCell(Cell cell) {
         this.cell = cell;
     }
 }
