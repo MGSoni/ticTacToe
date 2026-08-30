@@ -51,7 +51,7 @@ public class Game {
         Move currentMove = new Move(player, currentCell);
         this.moves.push(currentMove);
 
-        if(checkWin(player)){
+        if(checkWin(player, currentCell)){
             this.winner = player;
             this.gameStatus = GameStatus.WIN;
             System.out.println(player.getName()+ " won");
@@ -66,9 +66,9 @@ public class Game {
         this.lastMovePlayerIndex = currentPlayerIndex;
     }
 
-    public boolean checkWin(Player player){
+    public boolean checkWin(Player player, Cell cell){
         for(WinningStrategy ws : this.winningStrategyList){
-            if(ws.checkIfWon(this.board, player)){
+            if(ws.checkIfWon(this.board, player, cell)){
                 return true;
             }
         }
