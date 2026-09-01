@@ -11,5 +11,8 @@ public class BotPlayer extends Player{
     }
 
     @Override
-    public void makeMove(Board board){}
+    public void makeMove(Board board){
+        Cell cell = this.botPlayingStrategy.makeNextMove(board);
+        board.placeSymbol(this.getSymbol(),cell.getRow(), cell.getColumn());
+    }
 }

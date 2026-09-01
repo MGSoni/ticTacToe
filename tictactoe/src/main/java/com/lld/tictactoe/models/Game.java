@@ -87,7 +87,13 @@ public class Game {
         this.gameStatus = GameStatus.IN_PROGRESS;
     }
 
-    public void endGame(){}
+    public void endGame(){
+        if(this.gameStatus.equals(GameStatus.DRAW)){
+            System.out.println("Its a draw");
+        }else if (this.gameStatus.equals(GameStatus.WIN)){
+            System.out.println(this.winner.getName() +" won");
+        }
+    }
 
 
 
