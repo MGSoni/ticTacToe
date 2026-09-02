@@ -95,6 +95,15 @@ public class Game {
         }
     }
 
+    public GameStatus getGameStatus() {
+        return gameStatus;
+    }
 
-
+    public void printBoard(){
+        this.board.printBoard();
+    }
+    public Player getCurrentPlayer(){
+       int currentPlayerIndex =  (lastMovePlayerIndex+1) % players.size();
+       return players.get(currentPlayerIndex);
+    }
 }

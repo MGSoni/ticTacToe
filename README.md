@@ -162,6 +162,23 @@ All classes fully implemented, no known bugs remaining:
 
 ---
 
+## Step 8: Runtime testing — bugs design review didn't catch
+
+Once actually run end-to-end, three real bugs surfaced that no amount of design-stage review had caught:
+
+**1. Missing `toString()` on `Symbol`.** `Board.printBoard()` printed raw objects (`com.lld.tictactoe.models.Symbol@579bb367`) instead of the character, because `print()` implicitly calls `toString()`, and the default `Object.toString()` returns class name + memory hash unless overridden. **Fix:** override `toString()` on `Symbol` to return the character.
+
+**2. `HumanPlayer.makeMove()` crashed with an uncaught `IndexOutOfBoundsException` on invalid input (e.g. entering row 4 on a 3×3 board).** Root cause: `HumanPlayer` called `board.getCell(row, col)` directly to build its return value — but `Board.getCell()` has no bounds checking, so an out-of-range index crashed immediately, **before** `Game.makeMove()`'s validation ever ran. This was a direct violation of "validation lives in one place" — `HumanPlayer` was performing a risky operation ahead of the one place that was supposed to guard against it.
+**Fix:** `HumanPlayer.makeMove()` now returns `new Cell(row, col)` — a **freestanding object carrying only the coordinates**, never fetched from `Board`. The actual `board.getCell()` lookup only happens inside `Game.makeMove()`, safely after bounds have already been validated there. (`BotPlayer` never had this risk, since its strategy only ever picks cells it already confirmed exist on the board — the asymmetry between human and bot input is exactly why this mattered for one but not the other.)
+
+**3. Even after fix #2, the (now correctly-thrown) `InvalidMoveException` still crashed the program — because nothing in `main` caught it.** Lesson revisited: an exception only recovers gracefully if something up the call stack catches it; throwing alone doesn't provide recovery. **Fix:** wrapped `game.makeMove(...)` in `main`'s loop with `try { ... } catch (InvalidMoveException e) { System.out.println(e.getMessage()); }` — letting the loop naturally re-prompt the same player (since a failed validation never advances `lastMovePlayerIndex`).
+
+**4. Initial catch block printed a hardcoded generic message instead of `e.getMessage()`**, silently discarding the three distinct, purpose-built error messages from `Game.makeMove()`'s validation checks. Fix: always surface `e.getMessage()` in the catch block — otherwise there's no point writing specific exception messages at all.
+
+**General lesson:** design review and runtime testing catch *different* categories of bugs. Careful reasoning at design time catches architectural issues (wrong ownership, wrong relationships, encapsulation leaks). Actually running the code catches things like: objects printing wrong, validation being bypassed by an earlier unsafe call in the chain, and exceptions being thrown correctly but never actually handled. **Always run the code before considering a problem done** — a full design walkthrough is necessary but not sufficient.
+
+---
+
 ## Recurring mistakes to watch for in future problems (Parking Lot, etc.)
 
 1. **Indexing consistency across the whole call chain** — a fix in one caller (e.g. converting 1-indexed to 0-indexed) can silently break another caller (e.g. a bot passing already-0-indexed coordinates) if the conversion happens in the wrong place. Always trace *every* caller, not just the one you're looking at.
@@ -169,3 +186,4 @@ All classes fully implemented, no known bugs remaining:
 3. **Don't let a method take a parameter for something it already knows via `this`.**
 4. **Construction vs. starting are different moments** — required dependencies belong in the constructor; state resets belong in a separate "start"/"reset" method.
 5. **Any state that's cached/derived from a live data source needs to be checked against every code path that can change that source** (especially undo/rollback flows) — if it can't be kept trivially in sync, prefer recomputing from the source over caching.
+6. **Always actually run the code before calling a problem done.** Design review catches architectural bugs; running it catches missing `toString()` overrides, validation being bypassed by an earlier risky call, and exceptions thrown but never caught. A method that "looks safe on paper" (like returning `board.getCell(row, col)`) can crash the moment untrusted input reaches it before validation does.

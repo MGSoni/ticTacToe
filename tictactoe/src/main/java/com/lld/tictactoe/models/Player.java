@@ -18,5 +18,5 @@ public abstract class Player {
         this.name = name;
     }
 
-    public abstract void makeMove(Board board);
+    public abstract Cell makeMove(Board board);
 }

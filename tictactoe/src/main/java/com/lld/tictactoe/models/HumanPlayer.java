@@ -10,11 +10,11 @@ public class HumanPlayer extends Player{
     }
 
     @Override
-    public void makeMove(Board board){
+    public Cell makeMove(Board board){
         System.out.println("Enter row");
         int row  = sc.nextInt()-1;
         System.out.println("Enter col");
         int col = sc.nextInt()-1;
-        board.placeSymbol(this.getSymbol(), row, col);
+        return new Cell(row, col);
     }
 }

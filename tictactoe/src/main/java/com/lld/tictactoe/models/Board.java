@@ -27,7 +27,7 @@ public class Board {
         for(int i=0;i<dimension;i++){
             List<Cell> cells= this.board.get(i);
             for(int j=0;j<dimension;j++){
-               System.out.print(cells.get(j).getSymbol()!=null? cells.get(j).getSymbol():" ");
+               System.out.print(cells.get(j).getSymbol()!=null? cells.get(j).getSymbol().getCharacter():" ");
             }
             System.out.println();
         }
